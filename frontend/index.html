@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lanchonete | Entregas</title>
+
+    <!-- Ícone da página -->
+    <link rel="icon" href="img/logo.svg" />
+
+    <!-- Arquivo CSS -->
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- Arquivo JavaScript -->
+    <script src="./app.js" defer></script>
+  </head>
+
+  <body>
+    <main class="frame">
+      <aside class="art">
+        <img
+          src="img/combo.webp"
+          alt="Hambúrguer, batatas fritas e refrigerante"
+        />
+      </aside>
+
+      <section class="panel" aria-labelledby="titulo">
+        <header>
+          <img src="img/logo.svg" alt="Logo da Lanchonete" />
+          <h1 id="titulo">Lanchonete</h1>
+        </header>
+
+        <div class="content">
+          <form id="pedido">
+            <div class="field">
+              <label for="numero">
+                <span aria-hidden="true">#</span>
+                Número do pedido
+              </label>
+
+              <input
+                id="numero"
+                name="numero"
+                inputmode="numeric"
+                pattern="[0-9]{1,12}"
+                maxlength="12"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="cliente">
+                <svg><use href="#user" /></svg>
+                Cliente
+              </label>
+
+              <input id="cliente" name="cliente" maxlength="120" required />
+            </div>
+
+            <div class="field">
+              <label for="endereco">
+                <svg><use href="#pin" /></svg>
+                Endereço
+              </label>
+
+              <input id="endereco" name="endereco" maxlength="200" required />
+            </div>
+
+            <div class="field">
+              <label for="cep">
+                <span aria-hidden="true">CEP</span>
+                CEP
+              </label>
+
+              <input
+                id="cep"
+                name="cep"
+                inputmode="numeric"
+                pattern="[0-9]{5}-?[0-9]{3}"
+                maxlength="9"
+                placeholder="00000-000"
+              />
+            </div>
+
+            <button class="primary" type="submit">
+              <svg><use href="#bike" /></svg>
+              Solicitar entrega
+            </button>
+          </form>
+
+          <p id="feedback" role="status" aria-live="polite"></p>
+
+          <section class="deliveries">
+            <div class="section-title">
+              <svg><use href="#box" /></svg>
+              <h2>Entregas</h2>
+            </div>
+
+            <div class="delivery-layout">
+              <table class="deliveries-table" aria-label="Lista de entregas">
+                <thead>
+                  <tr>
+                    <th>Entrega</th>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Endereço</th>
+                  </tr>
+                </thead>
+                <tbody id="listaentregas" aria-live="polite"></tbody>
+              </table>
+
+              <button id="atualizar" class="secondary" type="button">
+                <svg><use href="#refresh" /></svg>
+                Atualizar lista
+              </button>
+            </div>
+          </section>
+
+          <section class="api-communication">
+            <div class="section-title">
+              <h2>Comunicação com a API</h2>
+            </div>
+            <p id="resultado">Nenhuma requisição realizada.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- Biblioteca de ícones SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <defs>
+        <symbol id="user" viewBox="0 0 24 24">
+          <circle cx="12" cy="7" r="4" />
+          <path d="M4 21v-3a8 8 0 0 1 16 0v3z" />
+        </symbol>
+
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z" />
+          <circle cx="12" cy="10" r="2" />
+        </symbol>
+
+        <symbol id="bike" viewBox="0 0 24 24">
+          <circle cx="5" cy="18" r="3" />
+          <circle cx="19" cy="18" r="3" />
+          <path d="M5 18l5-8h5l4 8M10 10l3 8H5m10-8-2-4h4M3 10h5V5H2v5z" />
+        </symbol>
+
+        <symbol id="box" viewBox="0 0 24 24">
+          <path
+            d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"
+          />
+        </symbol>
+
+        <symbol id="refresh" viewBox="0 0 24 24">
+          <path
+            d="M20 7a9 9 0 0 0-15-2L2 9m0-6v6h6m-4 8a9 9 0 0 0 15 2l3-4m0 6v-6h-6"
+          />
+        </symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

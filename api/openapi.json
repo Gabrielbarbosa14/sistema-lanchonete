@@ -1,0 +1,248 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API de Entregas da Lanchonete",
+    "description": "Contrato da API responsável pelo cadastro e acompanhamento das entregas.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor local"
+    }
+  ],
+  "tags": [{ "name": "Entregas", "description": "Operações sobre entregas" }],
+  "paths": {
+    "/api/entregas": {
+      "get": {
+        "tags": ["Entregas"],
+        "summary": "Listar entregas",
+        "operationId": "listarEntregas",
+        "responses": {
+          "200": {
+            "description": "Lista de entregas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Entrega" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Entregas"],
+        "summary": "Solicitar uma entrega",
+        "operationId": "criarEntrega",
+        "parameters": [
+          { "$ref": "#/components/parameters/XSistemaLanchonete" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CriarEntrega" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Entrega criada",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Entrega" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/ErroValidacao" },
+          "403": { "$ref": "#/components/responses/ErroSistema" }
+        }
+      }
+    },
+    "/api/entregas/{id}": {
+      "parameters": [{ "$ref": "#/components/parameters/EntregaId" }],
+      "get": {
+        "tags": ["Entregas"],
+        "summary": "Buscar entrega por ID",
+        "operationId": "buscarEntrega",
+        "responses": {
+          "200": {
+            "description": "Entrega encontrada",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Entrega" }
+              }
+            }
+          },
+          "404": { "$ref": "#/components/responses/EntregaNaoEncontrada" }
+        }
+      },
+      "patch": {
+        "tags": ["Entregas"],
+        "summary": "Atualizar o status da entrega",
+        "operationId": "atualizarStatusEntrega",
+        "parameters": [
+          { "$ref": "#/components/parameters/XSistemaTransportadora" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/AtualizarEntrega" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Status atualizado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Entrega" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/ErroValidacao" },
+          "403": { "$ref": "#/components/responses/ErroSistema" },
+          "404": { "$ref": "#/components/responses/EntregaNaoEncontrada" }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "EntregaId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Identificador da entrega",
+        "schema": { "type": "integer", "minimum": 1, "example": 501 }
+      },
+      "XSistemaLanchonete": {
+        "name": "X-Sistema",
+        "in": "header",
+        "required": true,
+        "description": "Identificador do sistema solicitante",
+        "schema": { "type": "string", "enum": ["lanchonete"] }
+      },
+      "XSistemaTransportadora": {
+        "name": "X-Sistema",
+        "in": "header",
+        "required": true,
+        "description": "Identificador do sistema solicitante",
+        "schema": { "type": "string", "enum": ["transportadora"] }
+      }
+    },
+    "schemas": {
+      "CriarEntrega": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["numero", "cliente", "endereco"],
+        "properties": {
+          "numero": {
+            "type": "string",
+            "pattern": "^\\d{1,12}$",
+            "example": "101"
+          },
+          "cliente": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Ana Silva"
+          },
+          "endereco": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Rua das Flores, 100, Centro"
+          },
+          "cep": {
+            "type": "string",
+            "pattern": "^\\d{8}$",
+            "example": "01001000"
+          }
+        }
+      },
+      "AtualizarEntrega": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["aguardando_coleta", "em_transporte", "entregue"],
+            "example": "em_transporte"
+          }
+        }
+      },
+      "Entrega": {
+        "type": "object",
+        "required": [
+          "id",
+          "numero",
+          "cliente",
+          "endereco",
+          "status",
+          "criadaEm"
+        ],
+        "properties": {
+          "id": { "type": "integer", "example": 501 },
+          "numero": { "type": "string", "example": "101" },
+          "cliente": { "type": "string", "example": "Ana Silva" },
+          "endereco": {
+            "type": "string",
+            "example": "Rua das Flores, 100, Centro"
+          },
+          "cep": { "type": "string", "example": "01001000" },
+          "status": {
+            "type": "string",
+            "enum": ["aguardando_coleta", "em_transporte", "entregue"],
+            "example": "aguardando_coleta"
+          },
+          "criadaEm": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-03T12:00:00.000Z"
+          },
+          "atualizadaEm": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-03T12:30:00.000Z"
+          }
+        }
+      },
+      "Erro": {
+        "type": "object",
+        "required": ["erro"],
+        "properties": {
+          "erro": { "type": "string", "example": "Entrega não encontrada." }
+        }
+      }
+    },
+    "responses": {
+      "ErroValidacao": {
+        "description": "Dados inválidos",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Erro" }
+          }
+        }
+      },
+      "ErroSistema": {
+        "description": "Sistema não autorizado para esta operação",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Erro" }
+          }
+        }
+      },
+      "EntregaNaoEncontrada": {
+        "description": "Entrega não encontrada",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Erro" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transportadora</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand-mark" aria-hidden="true">🚚</div>
+        <div>
+          <p>Receba, colete e finalize entregas.</p>
+          <h1>Transportadora</h1>
+        </div>
+        <button id="atualizar" type="button">Atualizar lista</button>
+      </header>
+
+      <p id="mensagem" class="mensagem" role="status" aria-live="polite">
+        Mensagens de sucesso ou erro
+      </p>
+
+      <section class="painel">
+        <div class="painel-titulo">
+          <div>
+            <p>Fila operacional</p>
+            <h2>Entregas recebidas</h2>
+          </div>
+          <label
+            >API
+            <input id="apiUrl" value="http://localhost:3000" />
+          </label>
+        </div>
+        <div class="tabela-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Entrega</th>
+                <th>Pedido</th>
+                <th>Cliente</th>
+                <th>Endereço</th>
+                <th>Situação</th>
+                <th>Ação</th>
+                <th>Clima</th>
+              </tr>
+            </thead>
+            <tbody id="lista"></tbody>
+          </table>
+        </div>
+        <div class="resposta-api">
+          <h3>Resposta da API</h3>
+          <p id="feedback" role="status" aria-live="polite">
+            Conectando à API…
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
